@@ -9,14 +9,15 @@ Kali Rolling with working APT sources and a graphics driver supported by the pac
 1. Clone the repository: `git clone https://github.com/hackura/kali-nexus.git && cd kali-nexus`
 2. Review `install.sh`.
 3. Make scripts executable: `chmod +x install.sh scripts/*.sh`.
-4. Run as your regular user: `./install.sh`.
-5. Log out and choose **Hyprland** from the login screen session menu. Keep XFCE available as fallback.
+4. Run the read-only package preflight: `./scripts/preflight.sh`.
+5. Run as your regular user: `./install.sh`.
+6. Log out and choose **Hyprland** from the login screen session menu. Keep XFCE available as fallback.
 
 The installer verifies package candidates before installing. It does not add repositories, remove XFCE, or replace your display manager.
 
 ## Wallpapers and appearance
 
-Create `~/Pictures/Wallpapers` and place PNG, JPG, JPEG, WEBP, JXL or AVIF images there.
+Create `~/Pictures/Wallpapers` and place PNG, JPG, JPEG, WEBP or JXL images there.
 
 - **Super + W:** choose a wallpaper.
 - **Super + Shift + W:** apply a random wallpaper.
