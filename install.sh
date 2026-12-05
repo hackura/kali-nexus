@@ -7,7 +7,7 @@ STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/kali-nexus"
 BACKUP_DIR="$DATA_DIR/kali-nexus/backups"
 WALLPAPER_DIR="${XDG_PICTURES_DIR:-$HOME/Pictures}/Wallpapers"
 MANAGED=(hypr waybar wofi kitty mako)
-REQUIRED=(hyprland waybar wofi kitty hyprlock hypridle mako-notifier hyprpaper swaybg thunar xdg-utils grim slurp wl-clipboard)
+REQUIRED=(hyprland hyprland-guiutils waybar wofi kitty hyprlock hypridle mako-notifier hyprpaper swaybg thunar xdg-utils grim slurp wl-clipboard)
 OPTIONAL=(wf-recorder pulseaudio-utils libnotify-bin xdg-desktop-portal-hyprland pavucontrol brightnessctl playerctl network-manager-gnome hyprpolkitagent xwayland xdg-desktop-portal xdg-desktop-portal-gtk fonts-jetbrains-mono fonts-font-awesome fonts-noto-core fonts-noto-color-emoji)
 
 die() { printf 'Kali Nexus: %s\n' "$*" >&2; exit 1; }
