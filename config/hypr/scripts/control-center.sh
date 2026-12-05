@@ -4,6 +4,7 @@ CHOICE="$(printf '%s\n' \
   '  Applications' \
   '▧  Choose wallpaper' \
   '⟳  Random wallpaper' \
+  '◌  Toggle wallpaper slideshow' \
   '◈  Change accent color' \
   '✧  Toggle glass / performance effects' \
   '⌁  Network settings' \
@@ -18,6 +19,7 @@ case "$CHOICE" in
   *Applications*) wofi --show drun ;;
   *"Choose wallpaper"*) bash ~/.config/hypr/scripts/wallpaper-picker.sh ;;
   *"Random wallpaper"*) bash ~/.config/hypr/scripts/wallpaper-random.sh ;;
+  *"Toggle wallpaper slideshow"*) bash ~/.config/hypr/scripts/wallpaper-slideshow.sh ;;
   *"Change accent"*) bash ~/.config/hypr/scripts/accent-switcher.sh ;;
   *"Toggle glass"*) bash ~/.config/hypr/scripts/effects-toggle.sh ;;
   *Network*)
