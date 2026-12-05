@@ -38,7 +38,7 @@
   "pulseaudio": {
     "format": "VOL {volume}%",
     "format-muted": "VOL MUTED",
-    "on-click": "pavucontrol"
+    "on-click": "sh -c \"if command -v pavucontrol >/dev/null 2>&1; then pavucontrol; else kitty --hold sh -c \\\"wpctl status; read -r -p \\\\\\\"Press Enter to close...\\\\\\\"\\\"; fi\""
   },
   "tray": { "spacing": 8 }
 }
