@@ -31,6 +31,7 @@ sudo apt install git
 git clone https://github.com/hackura/kali-nexus.git
 cd kali-nexus
 chmod +x install.sh scripts/*.sh
+./scripts/preflight.sh
 ./install.sh
 ```
 
@@ -40,7 +41,7 @@ Log out and choose **Hyprland** at the login screen. Keep XFCE as a fallback unt
 
 ## Wallpapers and appearance
 
-Create `~/Pictures/Wallpapers` and put your own PNG, JPG, JPEG, WEBP, JXL or AVIF images there.
+Create `~/Pictures/Wallpapers` and put your own PNG, JPG, JPEG, WEBP or JXL images there.
 
 | Shortcut | Action |
 | --- | --- |
