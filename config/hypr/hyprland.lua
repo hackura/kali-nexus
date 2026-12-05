@@ -50,7 +50,6 @@ hl.config({
         },
     },
     dwindle = { pseudotile = true, preserve_split = true },
-    render = { vfr = true },
     misc = {
         disable_hyprland_logo = true,
         disable_splash_rendering = true,
