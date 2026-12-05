@@ -64,6 +64,22 @@ hl.animation({ leaf = "layers", enabled = true, speed = 5, bezier = "nexus", sty
 hl.animation({ leaf = "fade", enabled = true, speed = 4, bezier = "nexus" })
 hl.animation({ leaf = "border", enabled = true, speed = 8, bezier = "nexus" })
 
+-- Preserve the selected effects mode across Hyprland reloads and logins.
+local state_home = os.getenv("XDG_STATE_HOME") or (os.getenv("HOME") .. "/.local/state")
+local effects_file = io.open(state_home .. "/kali-nexus/effects-mode", "r")
+local effects_mode = effects_file and effects_file:read("*l") or "glass"
+if effects_file then effects_file:close() end
+
+if effects_mode == "performance" then
+    hl.animation({ leaf = "global", enabled = false })
+    hl.animation({ leaf = "windows", enabled = false })
+    hl.animation({ leaf = "workspaces", enabled = false })
+    hl.animation({ leaf = "layers", enabled = false })
+    hl.animation({ leaf = "fade", enabled = false })
+    hl.animation({ leaf = "border", enabled = false })
+    hl.config({ decoration = { blur = { enabled = false }, shadow = { enabled = false } } })
+end
+
 hl.window_rule({
     match = { class = "^pavucontrol$" },
     effect = { float = true, center = true },
