@@ -2,7 +2,7 @@
 
 A futuristic, lightweight Hyprland desktop for Kali Linux Rolling. Midnight surfaces, cyan/violet accents, translucent panels, smooth motion, a floating dock, a searchable control centre and one-keystroke wallpaper changes.
 
-> **Target:** Kali Rolling with Hyprland 0.57+. The compositor configuration uses the new Lua format (`hyprland.lua`). The configuration has been reviewed against upstream 0.57 documentation, but has not yet been runtime-tested on your specific graphics hardware.
+> **Target:** Kali Rolling with Hyprland 0.57+. The compositor configuration uses the new Lua format (`hyprland.lua`). The default keyboard layout is set to **UK English (gb)** for the Dell Latitude 5400.
 
 ## What you get
 
@@ -10,6 +10,7 @@ A futuristic, lightweight Hyprland desktop for Kali Linux Rolling. Midnight surf
 - **Smooth motion:** restrained window, layer and workspace animations; no continuously rotating border effects.
 - **Wallpaper studio:** choose or randomize local wallpapers from a menu.
 - **Quick control centre:** applications, wallpapers, accent colours, glass/performance mode, audio, network, displays, screenshots and lock screen.
+- **Dell keyboard shortcuts:** F10 / Print Screen takes an area screenshot; Shift + F10 starts/stops screen recording when optional `wf-recorder` is installed.
 - **Laptop-conscious defaults:** modest one-pass blur, no animated wallpaper, and a performance toggle.
 - **Safer installation:** checks package candidates, backs up existing configuration, and leaves XFCE and the display manager alone.
 
@@ -35,7 +36,7 @@ chmod +x install.sh scripts/*.sh
 ./install.sh
 ```
 
-Run `./scripts/preflight.sh` first for a read-only package check. The installer then checks required package candidates again before making user-level configuration changes. Optional fonts, brightness controls, audio mixer and NetworkManager GUI are installed only when available.
+Run `./scripts/preflight.sh` first for a read-only package check. The installer then checks required package candidates again before making user-level configuration changes. Optional screen recording, fonts, brightness controls, audio mixer and NetworkManager GUI are installed only when available.
 
 Log out and choose **Hyprland** at the login screen. Keep XFCE as a fallback until you have confirmed the new session works on your hardware.
 
@@ -56,12 +57,14 @@ Create `~/Pictures/Wallpapers` and put your own PNG, JPG, JPEG, WEBP or JXL imag
 
 | Shortcut | Action |
 | --- | --- |
+| Print Screen (F10) | Area screenshot |
+| Shift + Print Screen (Shift + F10) | Start/stop screen recording |
 | Super + Enter | Terminal |
 | Super + Space | Application launcher |
 | Super + E | File manager |
 | Super + Q | Close window |
 | Super + Ctrl + L | Lock screen |
-| Super + Shift + S | Area screenshot |
+| Super + Shift + S | Alternate area screenshot |
 | Super + H/J/K/L | Focus windows |
 | Super + 1..9 | Switch workspaces |
 | Super + Shift + 1..9 | Move window to workspace |
