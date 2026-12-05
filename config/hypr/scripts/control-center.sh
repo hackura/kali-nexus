@@ -26,7 +26,7 @@ case "$CHOICE" in
     else notify-send "Kali Nexus" "NetworkManager tools are not installed." 2>/dev/null || true; fi ;;
   *Audio*)
     if command -v pavucontrol >/dev/null 2>&1; then pavucontrol
-    else kitty --title "Nexus Audio" --hold sh -c 'wpctl status; read -r -p "Press Enter to close..."'; fi ;;
+    else kitty --title "Nexus Audio" --hold bash ~/.config/hypr/scripts/volume.sh status; fi ;;
   *Monitor*) kitty --title "Nexus Displays" --hold sh -c 'hyprctl monitors; read -r -p "Press Enter to close..."' ;;
   *Screenshot*) bash ~/.config/hypr/scripts/screenshot.sh ;;
   *Lock*) hyprlock ;;
