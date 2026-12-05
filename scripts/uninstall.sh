@@ -6,7 +6,7 @@ MANAGED=(hypr waybar wofi kitty mako)
 
 [[ "$EUID" -ne 0 ]] || { echo "Run as your normal user, not root."; exit 1; }
 [[ -d "$BACKUP_DIR" ]] || { echo "No Kali Nexus backups found."; exit 1; }
-LATEST="$(find "$BACKUP_DIR" -mindepth 1 -maxdepth 1 -type d -printf '%f\\n' | sort | tail -n 1)"
+LATEST="$(find "$BACKUP_DIR" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort | tail -n 1)"
 [[ -n "$LATEST" ]] || { echo "No backup directory found."; exit 1; }
 
 echo "Restoring configuration backup: $LATEST"
