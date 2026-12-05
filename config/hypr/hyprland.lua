@@ -38,7 +38,7 @@ hl.config({
         },
     },
     input = {
-        kb_layout = "us",
+        kb_layout = "gb",
         follow_mouse = 1,
         sensitivity = 0,
         touchpad = {
@@ -105,6 +105,9 @@ hl.bind("SUPER + W", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/wallpaper-pick
 hl.bind("SUPER + SHIFT + W", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/wallpaper-random.sh"))
 hl.bind("SUPER + SHIFT + P", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/accent-switcher.sh"))
 hl.bind("SUPER + F1", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/effects-toggle.sh"))
+-- Dell Latitude UK keyboard: Print Screen is the dedicated F10 key.
+hl.bind("Print", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/screenshot.sh"))
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/screen-record.sh"))
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/screenshot.sh"))
 hl.bind("SUPER + CTRL + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind("SUPER + SHIFT + R", hl.dsp.reload_config())
