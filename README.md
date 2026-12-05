@@ -26,7 +26,8 @@ A lightweight, futuristic Hyprland desktop setup for Kali Linux. Kali Nexus uses
 ## Components
 
 - Hyprland compositor and keybindings
-- Waybar status bar
+- Waybar status bar and floating bottom dock
+- Wofi application launcher and lightweight control-centre menu
 - Wofi application launcher
 - Kitty terminal theme
 - Hyprlock lock screen
