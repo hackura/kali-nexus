@@ -1,0 +1,31 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install validators
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lua5.4
+      - name: Check shell scripts
+        run: |
+          find scripts config/hypr/scripts -type f -name '*.sh' -print0 | xargs -0 -n1 bash -n
+      - name: Check Hyprland Lua syntax
+        run: luac5.4 -p config/hypr/hyprland.lua
+      - name: Check Waybar JSON configs
+        run: |
+          python3 - <<'PY'
+          import json
+          for path in ("config/waybar/config.jsonc", "config/waybar/dock.jsonc"):
+              with open(path, encoding="utf-8") as handle:
+                  json.load(handle)
+              print(f"valid JSON: {path}")
+          PY
