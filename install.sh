@@ -10,8 +10,8 @@ MANAGED=(hypr waybar wofi kitty mako)
 REQUIRED=(hyprland waybar wofi kitty hyprlock hypridle mako-notifier hyprpaper swaybg thunar xdg-utils pipewire wireplumber grim slurp wl-clipboard)
 OPTIONAL=(pavucontrol brightnessctl playerctl network-manager-gnome hyprpolkitagent fonts-jetbrains-mono fonts-font-awesome fonts-noto-core fonts-noto-color-emoji)
 
-die() { printf 'Kali Nexus: %s\\n' "$*" >&2; exit 1; }
-log() { printf '\\n[Kali Nexus] %s\\n' "$*"; }
+die() { printf 'Kali Nexus: %s\n' "$*" >&2; exit 1; }
+log() { printf '\n[Kali Nexus] %s\n' "$*"; }
 package_available() {
   local candidate
   candidate="$(apt-cache policy "$1" 2>/dev/null | awk '/Candidate:/ {print $2; exit}')"
@@ -63,8 +63,8 @@ done
 
 find "$CONFIG_DIR/hypr/scripts" -type f -name '*.sh' -exec chmod 755 {} + 2>/dev/null || true
 chmod 755 "$ROOT/scripts/"*.sh 2>/dev/null || true
-printf '%s\\n' "$STAMP" > "$STATE_DIR/last-backup"
-printf '%s\\n' "$ROOT" > "$STATE_DIR/source"
+printf '%s\n' "$STAMP" > "$STATE_DIR/last-backup"
+printf '%s\n' "$ROOT" > "$STATE_DIR/source"
 
 log "Kali Nexus files installed."
 log "Wallpaper folder: $WALLPAPER_DIR"
