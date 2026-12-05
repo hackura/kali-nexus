@@ -82,7 +82,8 @@ end
 
 hl.window_rule({
     match = { class = "^pavucontrol$" },
-    effect = { float = true, center = true },
+    float = true,
+    center = true,
 })
 
 -- Frost the translucent panels and launcher for a real glass effect.
