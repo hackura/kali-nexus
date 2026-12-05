@@ -5,25 +5,35 @@ CONFIG_DIR="\${XDG_CONFIG_HOME:-$HOME/.config}"
 BACKUP_DIR="\${XDG_DATA_HOME:-$HOME/.local/share}/kali-nexus/backups"
 STATE_DIR="\${XDG_STATE_HOME:-$HOME/.local/state}/kali-nexus"
 MANAGED=(hypr waybar wofi kitty mako)
-PACKAGES=(hyprland waybar wofi kitty hyprlock hypridle mako swaybg grim slurp wl-clipboard brightnessctl playerctl thunar pavucontrol pipewire wireplumber xdg-desktop-portal-hyprland)
+REQUIRED=(hyprland waybar wofi kitty hyprlock hypridle mako swaybg)
+OPTIONAL=(grim slurp wl-clipboard brightnessctl playerctl thunar pavucontrol pipewire wireplumber xdg-desktop-portal-hyprland)
 die() { printf 'Kali Nexus: %s\n' "$*" >&2; exit 1; }
 log() { printf '\n[Kali Nexus] %s\n' "$*"; }
+
 [[ "$EUID" -ne 0 ]] || die "Do not run as root. Run ./install.sh as your normal user."
 [[ -d "$ROOT/config" ]] || die "Run this script from the cloned repository."
 command -v apt-get >/dev/null 2>&1 || die "This installer supports Kali/Debian systems using apt."
+
 log "Refreshing APT metadata and checking package availability..."
 sudo -v
 sudo apt-get update
-apt-cache show hyprland >/dev/null 2>&1 || die "Hyprland is not available in your configured APT repositories. No user configuration has been changed. Check your Kali release and official package sources; this script will not add third-party repositories."
-AVAILABLE=()
-MISSING=()
-for pkg in "\${PACKAGES[@]}"; do
-  if apt-cache show "$pkg" >/dev/null 2>&1; then AVAILABLE+=("$pkg"); else MISSING+=("$pkg"); fi
+
+MISSING_REQUIRED=()
+for pkg in "\${REQUIRED[@]}"; do
+  apt-cache show "$pkg" >/dev/null 2>&1 || MISSING_REQUIRED+=("$pkg")
 done
-(("\${#AVAILABLE[@]}")) || die "No installable packages were found."
-if (("\${#MISSING[@]}")); then log "Skipping unavailable optional packages: \${MISSING[*]}"; fi
+(("\${#MISSING_REQUIRED[@]}")) && die "Required packages are unavailable in your configured APT repositories: \${MISSING_REQUIRED[*]}. No user configuration has been changed. Check your Kali release and official package sources; this script will not add third-party repositories."
+
+AVAILABLE=("\${REQUIRED[@]}")
+MISSING_OPTIONAL=()
+for pkg in "\${OPTIONAL[@]}"; do
+  if apt-cache show "$pkg" >/dev/null 2>&1; then AVAILABLE+=("$pkg"); else MISSING_OPTIONAL+=("$pkg"); fi
+done
+if (("\${#MISSING_OPTIONAL[@]}")); then log "Skipping optional packages not found: \${MISSING_OPTIONAL[*]}"; fi
+
 log "Installing desktop components..."
 sudo apt-get install -y "\${AVAILABLE[@]}"
+
 STAMP="$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$BACKUP_DIR/$STAMP" "$STATE_DIR" "$CONFIG_DIR"
 for name in "\${MANAGED[@]}"; do
