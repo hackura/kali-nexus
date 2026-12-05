@@ -10,6 +10,7 @@ Super is usually the Windows key.
 | Super + E | Thunar file manager |
 | Super + W | Wallpaper picker |
 | Super + Shift + W | Random wallpaper |
+| Super + C, then slideshow | Toggle 5-minute wallpaper slideshow |
 | Super + Shift + P | Accent colour picker |
 | Super + F1 | Toggle glass / performance effects |
 | Super + Shift + S | Area screenshot (saved and copied) |
