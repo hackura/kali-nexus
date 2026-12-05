@@ -10,7 +10,9 @@
   "modules-center": ["clock"],
   "modules-right": ["cpu", "memory", "network", "pulseaudio", "battery", "tray"],
   "custom/brand": {
-    "format": "◈  NEXUS",
+    "exec": "printf '◈  NEXUS'",
+    "interval": "once",
+    "format": "{}",
     "tooltip": "Kali Nexus desktop"
   },
   "hyprland/workspaces": {
@@ -19,10 +21,7 @@
     "format": "{name}",
     "format-icons": { "active": "●", "default": "○" }
   },
-  "hyprland/window": {
-    "max-length": 38,
-    "separate-outputs": true
-  },
+  "hyprland/window": { "max-length": 38, "separate-outputs": true },
   "clock": {
     "format": "{:%H:%M}  //  {:%a %d %b}",
     "tooltip-format": "{:%A, %d %B %Y}"
@@ -35,10 +34,12 @@
     "format-disconnected": "OFFLINE",
     "tooltip-format": "{ifname}: {ipaddr}"
   },
-  "pulseaudio": {
-    "format": "VOL {volume}%",
-    "format-muted": "VOL MUTED"
+  "pulseaudio": { "format": "VOL {volume}%", "format-muted": "VOL MUTED" },
+  "battery": {
+    "states": { "warning": 30, "critical": 15 },
+    "format": "BAT {capacity}%",
+    "format-charging": "CHG {capacity}%",
+    "format-plugged": "AC {capacity}%"
   },
-  "battery": { "states": { "warning": 30, "critical": 15 }, "format": "BAT {capacity}%", "format-charging": "CHG {capacity}%", "format-plugged": "AC {capacity}%" },
   "tray": { "spacing": 8 }
 }
