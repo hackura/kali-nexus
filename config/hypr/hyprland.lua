@@ -126,11 +126,12 @@ hl.bind("SUPER + SHIFT + J", hl.dsp.window.move({ direction = "down" }))
 hl.bind("SUPER + SHIFT + K", hl.dsp.window.move({ direction = "up" }))
 hl.bind("SUPER + SHIFT + L", hl.dsp.window.move({ direction = "right" }))
 
+-- Super + 1..9 switches to workspaces 1..9.
+-- A numbered workspace is created automatically the first time it is selected.
+-- Super + Shift + 1..9 sends the focused window to that workspace.
 for i = 1, 9 do
-    local key = tostring(i)
-    local workspace = tostring(i)
-    hl.bind("SUPER + " .. key, hl.dsp.focus({ workspace = workspace }))
-    hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = workspace }))
+    hl.bind("SUPER + " .. i, hl.dsp.focus({ workspace = i }))
+    hl.bind("SUPER + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
 end
 
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/volume.sh up"))
