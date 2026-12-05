@@ -25,8 +25,8 @@ Super is usually the Windows key. On the Dell Latitude 5400 UK keyboard, the Pri
 | Super + Tab | Focus next window |
 | Super + H/J/K/L | Focus left/down/up/right |
 | Super + Shift + H/J/K/L | Move window |
-| Super + 1..9 | Switch workspace |
-| Super + Shift + 1..9 | Move window to workspace |
+| Super + 1..9 | Switch to workspace 1..9; creates it automatically if it does not exist yet |
+| Super + Shift + 1..9 | Move focused window to workspace 1..9 |
 | Volume keys | Adjust / mute audio |
 | Brightness keys | Adjust screen brightness (brightnessctl optional) |
 
