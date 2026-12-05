@@ -1,12 +1,33 @@
 # Installation and recovery
 
-1. Clone the repository and inspect `install.sh`.
-2. Run `chmod +x install.sh scripts/*.sh`.
-3. Run `./install.sh` as your regular user.
-4. Log out and choose the Hyprland session at the login screen.
+## Requirements
 
-The installer uses the existing APT sources. It does not add repositories, remove XFCE, or replace your display manager. If Hyprland is not available in the configured repositories, it stops before copying desktop configs.
+Kali Rolling with working APT sources and a graphics driver supported by the packaged Hyprland release. Kali Nexus targets Hyprland 0.57+ and uses `hyprland.lua`, not the removed legacy compositor `.conf` syntax.
 
-Existing managed configuration folders are backed up in `~/.local/share/kali-nexus/backups/`. Run `./scripts/uninstall.sh` to restore the newest backup. Packages are not removed during rollback.
+## Install
 
-Run `./scripts/check-system.sh` to check whether the main desktop commands are installed.
+1. Clone the repository: `git clone https://github.com/hackura/kali-nexus.git && cd kali-nexus`
+2. Review `install.sh`.
+3. Make scripts executable: `chmod +x install.sh scripts/*.sh`.
+4. Run as your regular user: `./install.sh`.
+5. Log out and choose **Hyprland** from the login screen session menu. Keep XFCE available as fallback.
+
+The installer verifies package candidates before installing. It does not add repositories, remove XFCE, or replace your display manager.
+
+## Wallpapers and appearance
+
+Create `~/Pictures/Wallpapers` and place PNG, JPG, JPEG, WEBP, JXL or AVIF images there.
+
+- **Super + W:** choose a wallpaper.
+- **Super + Shift + W:** apply a random wallpaper.
+- **Super + Shift + P:** change accent colour.
+- **Super + F1:** toggle glass effects and animations versus lower-resource performance mode.
+- **Super + C:** open the control centre.
+
+## Diagnostics
+
+Run `./scripts/check-system.sh` to check required commands and, when available, Lua syntax. In a running session, use `hyprctl configerrors` to inspect compositor configuration errors.
+
+## Rollback
+
+Run `./scripts/uninstall.sh` from the cloned repository. It restores the newest backup for managed configuration folders. Installed packages and personal wallpapers remain.
