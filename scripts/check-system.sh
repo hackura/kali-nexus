@@ -2,17 +2,17 @@
 set -u
 CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
 WALLPAPER_DIR="${XDG_PICTURES_DIR:-$HOME/Pictures}/Wallpapers"
-printf 'Kali Nexus system check\\n'
-printf 'Kernel: %s\\n' "$(uname -r 2>/dev/null || echo unknown)"
-printf 'Session: %s\\n' "${XDG_SESSION_TYPE:-not in a graphical session}"
-printf 'Hyprland config: %s\\n' "$CONFIG_DIR/hypr/hyprland.lua"
-printf '\\nRequired commands:\\n'
+printf 'Kali Nexus system check\n'
+printf 'Kernel: %s\n' "$(uname -r 2>/dev/null || echo unknown)"
+printf 'Session: %s\n' "${XDG_SESSION_TYPE:-not in a graphical session}"
+printf 'Hyprland config: %s\n' "$CONFIG_DIR/hypr/hyprland.lua"
+printf '\nRequired commands:\n'
 for cmd in Hyprland hyprctl waybar wofi kitty hyprlock hypridle mako hyprpaper swaybg thunar grim slurp wl-copy wpctl; do
-  if command -v "$cmd" >/dev/null 2>&1; then printf '[OK]      %s\\n' "$cmd"; else printf '[MISSING] %s\\n' "$cmd"; fi
+  if command -v "$cmd" >/dev/null 2>&1; then printf '[OK]      %s\n' "$cmd"; else printf '[MISSING] %s\n' "$cmd"; fi
 done
-printf '\\nOptional commands:\\n'
+printf '\nOptional commands:\n'
 for cmd in pavucontrol brightnessctl playerctl nm-connection-editor hyprpolkitagent; do
-  if command -v "$cmd" >/dev/null 2>&1; then printf '[OK]       %s\\n' "$cmd"; else printf '[OPTIONAL] %s\\n' "$cmd"; fi
+  if command -v "$cmd" >/dev/null 2>&1; then printf '[OK]       %s\n' "$cmd"; else printf '[OPTIONAL] %s\n' "$cmd"; fi
 done
 if [[ -f "$CONFIG_DIR/hypr/hyprland.lua" ]]; then
   echo "[OK]      Lua compositor config exists"
