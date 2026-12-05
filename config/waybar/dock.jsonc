@@ -6,9 +6,9 @@
   "spacing": 12,
   "margin-bottom": 12,
   "modules-center": ["custom/launcher", "custom/terminal", "custom/files", "custom/browser", "custom/control"],
-  "custom/launcher": {"format": "󰣇", "tooltip": "Applications", "on-click": "wofi --show drun"},
-  "custom/terminal": {"format": "", "tooltip": "Terminal", "on-click": "kitty"},
-  "custom/files": {"format": "", "tooltip": "File manager", "on-click": "thunar"},
-  "custom/browser": {"format": "󰖟", "tooltip": "Web browser", "on-click": "firefox-esr"},
-  "custom/control": {"format": "󰒓", "tooltip": "Control centre", "on-click": "bash ~/.config/hypr/scripts/control-center.sh"}
+  "custom/launcher": {"exec": "printf '󰣇'", "interval": "once", "format": "{}", "tooltip": "Applications", "on-click": "wofi --show drun"},
+  "custom/terminal": {"exec": "printf ''", "interval": "once", "format": "{}", "tooltip": "Terminal", "on-click": "kitty"},
+  "custom/files": {"exec": "printf ''", "interval": "once", "format": "{}", "tooltip": "File manager", "on-click": "thunar"},
+  "custom/browser": {"exec": "printf '󰖟'", "interval": "once", "format": "{}", "tooltip": "Web browser", "on-click": "firefox-esr"},
+  "custom/control": {"exec": "printf '󰒓'", "interval": "once", "format": "{}", "tooltip": "Control centre", "on-click": "bash ~/.config/hypr/scripts/control-center.sh"}
 }
