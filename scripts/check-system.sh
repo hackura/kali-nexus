@@ -10,6 +10,12 @@ printf '\nRequired commands:\n'
 for cmd in Hyprland hyprctl waybar wofi kitty hyprlock hypridle mako hyprpaper swaybg thunar grim slurp wl-copy; do
   if command -v "$cmd" >/dev/null 2>&1; then printf '[OK]      %s\n' "$cmd"; else printf '[MISSING] %s\n' "$cmd"; fi
 done
+printf '\nHyprland GUI utilities package:\n'
+if dpkg-query -W -f='${Status}' hyprland-guiutils 2>/dev/null | grep -q 'install ok installed'; then
+  echo '[OK]      hyprland-guiutils package installed'
+else
+  echo '[MISSING] hyprland-guiutils package'
+fi
 printf '\nOptional commands:\n'
 for cmd in pavucontrol brightnessctl playerctl nm-connection-editor hyprpolkitagent wpctl pactl; do
   if command -v "$cmd" >/dev/null 2>&1; then printf '[OK]       %s\n' "$cmd"; else printf '[OPTIONAL] %s\n' "$cmd"; fi
