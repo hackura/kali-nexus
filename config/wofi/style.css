@@ -1,7 +1,25 @@
-* { font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif; font-size: 13px; }
-window { background-color: rgba(8,13,24,.97); color: #e6f1ff; border: 1px solid #55e6ff; border-radius: 14px; }
-#input { margin: 12px; padding: 10px 12px; color: #e6f1ff; background: #111a2b; border: 1px solid #34445e; border-radius: 9px; }
+* {
+  font-family: "JetBrains Mono", "Noto Sans", sans-serif;
+  font-size: 13px;
+}
+
+window {
+  background-color: rgba(8, 13, 24, 0.97);
+  color: #e6f1ff;
+  border: 1px solid #55e6ff;
+  border-radius: 15px;
+}
+
+#input {
+  margin: 12px;
+  padding: 11px 13px;
+  color: #e6f1ff;
+  background: #111a2b;
+  border: 1px solid #34445e;
+  border-radius: 10px;
+}
+
 #inner-box { margin: 0 10px 10px; }
-#entry { padding: 9px; border-radius: 8px; }
+#entry { padding: 10px; border-radius: 9px; }
 #entry:selected { color: #080d18; background: #55e6ff; }
 #text { margin-left: 8px; }
