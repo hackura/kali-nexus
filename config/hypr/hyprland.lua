@@ -126,8 +126,9 @@ hl.bind("SUPER + SHIFT + L", hl.dsp.window.move({ direction = "right" }))
 
 for i = 1, 9 do
     local key = tostring(i)
-    hl.bind("SUPER + " .. key, hl.dsp.focus({ workspace = i }))
-    hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+    local workspace = tostring(i)
+    hl.bind("SUPER + " .. key, hl.dsp.focus({ workspace = workspace }))
+    hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = workspace }))
 end
 
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/volume.sh up"))
