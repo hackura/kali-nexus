@@ -12,6 +12,10 @@ if (("${#WALLPAPERS[@]}" == 0)); then
   exit 0
 fi
 
+if [[ "$(cat "$STATE_DIR/wallpaper-mode" 2>/dev/null || echo manual)" == "slideshow" ]]; then
+  exec bash ~/.config/hypr/scripts/wallpaper-slideshow.sh on
+fi
+
 pkill -x swaybg 2>/dev/null || true
 if ! pgrep -x hyprpaper >/dev/null 2>&1; then hyprpaper >/dev/null 2>&1 & fi
 READY=0
