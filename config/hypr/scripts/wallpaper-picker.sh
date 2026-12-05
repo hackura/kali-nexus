@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 WALLPAPER_DIR="${XDG_PICTURES_DIR:-$HOME/Pictures}/Wallpapers"
 mkdir -p "$WALLPAPER_DIR"
-mapfile -d '' WALLPAPERS < <(find "$WALLPAPER_DIR" -maxdepth 1 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.jxl' -o -iname '*.avif' \) -print0 | sort -z)
+mapfile -d '' WALLPAPERS < <(find "$WALLPAPER_DIR" -maxdepth 1 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.jxl' \) -print0 | sort -z)
 if (("${#WALLPAPERS[@]}" == 0)); then
   notify-send "Kali Nexus" "Add wallpapers to ~/Pictures/Wallpapers, then reopen this picker." 2>/dev/null || true
   thunar "$WALLPAPER_DIR" >/dev/null 2>&1 &
