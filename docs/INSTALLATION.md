@@ -13,7 +13,7 @@ Kali Rolling with working APT sources and a graphics driver supported by the pac
 5. Run as your regular user: `./install.sh`.
 6. Log out and choose **Hyprland** from the login screen session menu. Keep XFCE available as fallback.
 
-The installer verifies package candidates before installing. It does not add repositories, remove XFCE, or replace your display manager. The optional `wf-recorder` package enables screen recording; if unavailable in your configured repositories, the rest of the desktop still installs.
+The installer requires `hyprland-guiutils` because Hyprland uses it for some built-in dialogs, and verifies package candidates before installing. The preflight check will stop if that package is unavailable. It does not add repositories, remove XFCE, or replace your display manager. The optional `wf-recorder` package enables screen recording; if unavailable in your configured repositories, the rest of the desktop still installs.
 
 ## Dell Latitude 5400 keyboard
 
