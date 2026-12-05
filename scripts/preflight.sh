@@ -2,7 +2,7 @@
 set -u
 
 REQUIRED=(hyprland waybar wofi kitty hyprlock hypridle mako-notifier hyprpaper swaybg thunar xdg-utils grim slurp wl-clipboard)
-OPTIONAL=(pulseaudio-utils libnotify-bin xdg-desktop-portal-hyprland pavucontrol brightnessctl playerctl network-manager-gnome hyprpolkitagent xwayland xdg-desktop-portal xdg-desktop-portal-gtk fonts-jetbrains-mono fonts-font-awesome fonts-noto-core fonts-noto-color-emoji)
+OPTIONAL=(wf-recorder pulseaudio-utils libnotify-bin xdg-desktop-portal-hyprland pavucontrol brightnessctl playerctl network-manager-gnome hyprpolkitagent xwayland xdg-desktop-portal xdg-desktop-portal-gtk fonts-jetbrains-mono fonts-font-awesome fonts-noto-core fonts-noto-color-emoji)
 
 candidate() {
   apt-cache policy "$1" 2>/dev/null | awk '/Candidate:/ {print $2; exit}'
