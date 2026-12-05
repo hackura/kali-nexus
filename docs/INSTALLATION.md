@@ -2,7 +2,7 @@
 
 ## Requirements
 
-Kali Rolling with working APT sources and a graphics driver supported by the packaged Hyprland release. Kali Nexus targets Hyprland 0.57+ and uses `hyprland.lua`, not the removed legacy compositor `.conf` syntax.
+Kali Rolling with working APT sources and a graphics driver supported by the packaged Hyprland release. Kali Nexus targets Hyprland 0.57+ and uses `hyprland.lua`, not the removed legacy compositor `.conf` syntax. The default keyboard layout is UK English (`gb`).
 
 ## Install
 
@@ -13,7 +13,13 @@ Kali Rolling with working APT sources and a graphics driver supported by the pac
 5. Run as your regular user: `./install.sh`.
 6. Log out and choose **Hyprland** from the login screen session menu. Keep XFCE available as fallback.
 
-The installer verifies package candidates before installing. It does not add repositories, remove XFCE, or replace your display manager.
+The installer verifies package candidates before installing. It does not add repositories, remove XFCE, or replace your display manager. The optional `wf-recorder` package enables screen recording; if unavailable in your configured repositories, the rest of the desktop still installs.
+
+## Dell Latitude 5400 keyboard
+
+- **F10 / Print Screen:** area screenshot.
+- **Shift + F10 / Shift + Print Screen:** start or stop screen recording (requires `wf-recorder`).
+- Depending on Fn-lock, press **Fn + F10** to emit Print Screen.
 
 ## Wallpapers and appearance
 
@@ -21,7 +27,7 @@ Create `~/Pictures/Wallpapers` and place PNG, JPG, JPEG, WEBP or JXL images ther
 
 - **Super + W:** choose a wallpaper.
 - **Super + Shift + W:** apply a random wallpaper.
-- **Super + C → slideshow:** toggle a 5-minute random wallpaper slideshow.
+- **Super + C → slideshow:** toggle a 5-minute random slideshow.
 - **Super + Shift + P:** change accent colour.
 - **Super + F1:** toggle glass effects and animations versus lower-resource performance mode.
 - **Super + C:** open the control centre.
