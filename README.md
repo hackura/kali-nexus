@@ -47,6 +47,7 @@ Create `~/Pictures/Wallpapers` and put your own PNG, JPG, JPEG, WEBP or JXL imag
 | --- | --- |
 | Super + W | Open wallpaper picker |
 | Super + Shift + W | Apply a random wallpaper |
+| Super + C, then slideshow | Toggle a 5-minute random slideshow |
 | Super + Shift + P | Change accent colour |
 | Super + F1 | Toggle glass / performance mode |
 | Super + C | Open control centre |
