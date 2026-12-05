@@ -29,4 +29,4 @@ Super is usually the Windows key.
 
 ## Wallpaper management
 
-Put image files (`.png`, `.jpg`, `.jpeg`, `.webp`, `.jxl`, `.avif`) in `~/Pictures/Wallpapers`. Press **Super + W** to choose one or **Super + Shift + W** for a random wallpaper.
+Put image files (`.png`, `.jpg`, `.jpeg`, `.webp`, `.jxl`) in `~/Pictures/Wallpapers`. Press **Super + W** to choose one or **Super + Shift + W** for a random wallpaper.
