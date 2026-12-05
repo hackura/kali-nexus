@@ -1,9 +1,11 @@
 # Kali Nexus keyboard shortcuts
 
-Super is usually the Windows key.
+Super is usually the Windows key. On the Dell Latitude 5400 UK keyboard, the Print Screen legend is on **F10**; press **Fn + F10** if your Fn-lock setting requires it.
 
 | Shortcut | Action |
 | --- | --- |
+| Print Screen (F10) | Area screenshot (saved and copied) |
+| Shift + Print Screen (Shift + F10) | Start/stop screen recording (requires optional `wf-recorder`) |
 | Super + Enter | Kitty terminal |
 | Super + Space | Wofi application launcher |
 | Super + C | Nexus control centre |
@@ -13,7 +15,7 @@ Super is usually the Windows key.
 | Super + C, then slideshow | Toggle 5-minute wallpaper slideshow |
 | Super + Shift + P | Accent colour picker |
 | Super + F1 | Toggle glass / performance effects |
-| Super + Shift + S | Area screenshot (saved and copied) |
+| Super + Shift + S | Area screenshot (alternate shortcut) |
 | Super + Ctrl + L | Lock screen |
 | Super + Shift + R | Reload Hyprland |
 | Super + Q | Close active window |
