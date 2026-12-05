@@ -35,7 +35,7 @@ chmod +x install.sh scripts/*.sh
 ./install.sh
 ```
 
-The installer checks that required packages have APT candidates before making user-level configuration changes. Optional fonts, brightness controls, audio mixer and NetworkManager GUI are installed only when available.
+Run `./scripts/preflight.sh` first for a read-only package check. The installer then checks required package candidates again before making user-level configuration changes. Optional fonts, brightness controls, audio mixer and NetworkManager GUI are installed only when available.
 
 Log out and choose **Hyprland** at the login screen. Keep XFCE as a fallback until you have confirmed the new session works on your hardware.
 
