@@ -11,7 +11,7 @@ Super is usually the Windows key.
 | Super + M | Exit Hyprland |
 | Super + V | Toggle floating |
 | Super + F | Fullscreen |
-| Super + L | Lock screen |
+| Super + Ctrl + L | Lock screen |
 | Super + Shift + R | Reload config |
 | Super + H/J/K/L | Focus left/down/up/right |
 | Super + Shift + H/J/K/L | Move window |
