@@ -1,9 +1,13 @@
-# Installer safety
+# Installer safety and recovery
 
-Kali Nexus does not change system repositories, replace your display manager, uninstall XFCE, or overwrite managed user configurations without a backup.
+Kali Nexus targets Kali Rolling with the Hyprland 0.57+ Lua configuration format.
 
-Existing managed directories are backed up under `~/.local/share/kali-nexus/backups/<timestamp>/`.
+- The installer uses the APT repositories already configured on the machine.
+- It checks that every required package has an install candidate before changing user configuration.
+- It does not add third-party repositories, replace the display manager, uninstall XFCE, or modify system-wide login configuration.
+- Existing `hypr`, `waybar`, `wofi`, `kitty`, and `mako` directories are backed up under `~/.local/share/kali-nexus/backups/<timestamp>/`.
+- Personal wallpaper files in `~/Pictures/Wallpapers` are not managed or deleted by the installer.
+- Rollback restores directories that were present in the backup. If a directory did not exist before installation, rollback leaves the newly created directory untouched to avoid deleting later user data.
+- Rollback does not remove installed packages.
 
-The installer checks Hyprland availability in the configured APT sources and does not add third-party repositories. Rollback restores the newest backup for managed directories. It does not uninstall packages. If a managed directory did not exist before installation, rollback leaves the newly created directory in place; remove it manually only if you are sure.
-
-Keep an existing desktop session available until Hyprland has been tested successfully.
+Keep your existing desktop session available until Hyprland has been launched and tested successfully.
