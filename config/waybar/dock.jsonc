@@ -9,6 +9,6 @@
   "custom/launcher": {"exec": "printf '󰣇'", "interval": "once", "format": "{}", "tooltip": "Applications", "on-click": "wofi --show drun"},
   "custom/terminal": {"exec": "printf ''", "interval": "once", "format": "{}", "tooltip": "Terminal", "on-click": "kitty"},
   "custom/files": {"exec": "printf ''", "interval": "once", "format": "{}", "tooltip": "File manager", "on-click": "thunar"},
-  "custom/browser": {"exec": "printf '󰖟'", "interval": "once", "format": "{}", "tooltip": "Web browser", "on-click": "firefox-esr"},
+  "custom/browser": {"exec": "printf '󰖟'", "interval": "once", "format": "{}", "tooltip": "Web browser", "on-click": "xdg-open https://www.kali.org"},
   "custom/control": {"exec": "printf '󰒓'", "interval": "once", "format": "{}", "tooltip": "Control centre", "on-click": "bash ~/.config/hypr/scripts/control-center.sh"}
 }
