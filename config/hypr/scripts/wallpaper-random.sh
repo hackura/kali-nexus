@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 WALLPAPER_DIR="${XDG_PICTURES_DIR:-$HOME/Pictures}/Wallpapers"
+STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/kali-nexus"
+if [[ "$(cat "$STATE_DIR/wallpaper-mode" 2>/dev/null || echo manual)" == "slideshow" ]]; then bash ~/.config/hypr/scripts/wallpaper-slideshow.sh off; fi
 mkdir -p "$WALLPAPER_DIR"
 mapfile -d '' WALLPAPERS < <(find "$WALLPAPER_DIR" -maxdepth 1 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.jxl' \) -print0)
 if (("${#WALLPAPERS[@]}" == 0)); then
