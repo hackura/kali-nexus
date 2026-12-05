@@ -85,6 +85,10 @@ hl.window_rule({
     effect = { float = true, center = true },
 })
 
+-- Frost the translucent panels and launcher for a real glass effect.
+hl.layer_rule({ match = { namespace = "waybar" }, blur = true, ignore_alpha = 0.18 })
+hl.layer_rule({ match = { namespace = "wofi" }, blur = true, ignore_alpha = 0.12 })
+
 hl.on("hyprland.start", function()
     hl.exec_cmd("waybar")
     hl.exec_cmd("waybar -c ~/.config/waybar/dock.jsonc -s ~/.config/waybar/dock.css")
