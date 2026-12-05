@@ -21,6 +21,7 @@ Create `~/Pictures/Wallpapers` and place PNG, JPG, JPEG, WEBP or JXL images ther
 
 - **Super + W:** choose a wallpaper.
 - **Super + Shift + W:** apply a random wallpaper.
+- **Super + C → slideshow:** toggle a 5-minute random wallpaper slideshow.
 - **Super + Shift + P:** change accent colour.
 - **Super + F1:** toggle glass effects and animations versus lower-resource performance mode.
 - **Super + C:** open the control centre.
