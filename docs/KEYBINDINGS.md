@@ -6,6 +6,7 @@ Super is usually the Windows key.
 | --- | --- |
 | Super + Enter | Kitty terminal |
 | Super + Space | Wofi app launcher |
+| Super + C | Nexus control centre |
 | Super + E | Thunar file manager |
 | Super + Q | Close active window |
 | Super + M | Exit Hyprland |
