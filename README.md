@@ -12,6 +12,8 @@ A futuristic, lightweight Hyprland desktop for Kali Linux Rolling. Midnight surf
 - **Quick control centre:** applications, wallpapers, accent colours, glass/performance mode, audio, network, displays, screenshots and lock screen.
 - **Dell keyboard shortcuts:** F10 / Print Screen takes an area screenshot; Shift + F10 starts/stops screen recording when optional `wf-recorder` is installed.
 - **Laptop-conscious defaults:** modest one-pass blur, no animated wallpaper, and a performance toggle.
+- **Complete runtime dependencies:** includes `hyprland-guiutils` for Hyprland's built-in dialogs.
+- **Workspace shortcuts:** Super + 1..9 switches to numbered workspaces, creating them on first use; Super + Shift + 1..9 moves the focused window there.
 - **Safer installation:** checks package candidates, backs up existing configuration, and leaves XFCE and the display manager alone.
 
 ## Visual palette
@@ -66,8 +68,8 @@ Create `~/Pictures/Wallpapers` and put your own PNG, JPG, JPEG, WEBP or JXL imag
 | Super + Ctrl + L | Lock screen |
 | Super + Shift + S | Alternate area screenshot |
 | Super + H/J/K/L | Focus windows |
-| Super + 1..9 | Switch workspaces |
-| Super + Shift + 1..9 | Move window to workspace |
+| Super + 1..9 | Switch to workspaces 1..9 (created automatically on first use) |
+| Super + Shift + 1..9 | Move focused window to workspace |
 
 See [docs/KEYBINDINGS.md](docs/KEYBINDINGS.md) for the complete list.
 
