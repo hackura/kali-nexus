@@ -4,7 +4,7 @@ WALLPAPER_DIR="${XDG_PICTURES_DIR:-$HOME/Pictures}/Wallpapers"
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/kali-nexus"
 CURRENT_FILE="$STATE_DIR/current-wallpaper"
 mkdir -p "$WALLPAPER_DIR" "$STATE_DIR"
-mapfile -d '' WALLPAPERS < <(find "$WALLPAPER_DIR" -maxdepth 1 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.jxl' -o -iname '*.avif' \) -print0 | sort -z)
+mapfile -d '' WALLPAPERS < <(find "$WALLPAPER_DIR" -maxdepth 1 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.jxl' \) -print0 | sort -z)
 
 if (("${#WALLPAPERS[@]}" == 0)); then
   pkill -x hyprpaper 2>/dev/null || true
