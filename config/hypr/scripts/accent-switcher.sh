@@ -11,10 +11,9 @@ case "$CHOICE" in
   *) exit 0 ;;
 esac
 for stylesheet in "$CONFIG_DIR/waybar/style.css" "$CONFIG_DIR/waybar/dock.css"; do
-  [[ -f "$stylesheet" ]] && sed -i -E "s/^@define-color nexus-accent .+;/@define-color nexus-accent ${CSS};/" "$stylesheet"
-done
+  [[ -f "$stylesheet" ]] && sed -i -E "s/(active_border = \")0xff[[:xdigit:]]{6}(\")/\10xff${HEX}\2/" "$LUA"
 LUA="$CONFIG_DIR/hypr/hyprland.lua"
-if [[ -f "$LUA" ]]; then sed -i -E "s/active_border = \\"0xff[[:xdigit:]]{6}\\"/active_border = \\"0xff${HEX}\\"/" "$LUA"; fi
+if [[ -f "$LUA" ]]; then sed -i -E "s/(active_border = \")0xff[[:xdigit:]]{6}(\")/\10xff${HEX}\2/" "$LUA"; fi
 hyprctl reload >/dev/null 2>&1 || true
 pkill -x waybar 2>/dev/null || true
 waybar >/dev/null 2>&1 &
