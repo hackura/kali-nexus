@@ -1,11 +1,69 @@
-* { font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif; font-size: 11px; min-height: 0; border: none; }
-window#waybar { background: transparent; color: #e6f1ff; }
-.modules-left, .modules-center, .modules-right { background: rgba(13,21,37,.94); border: 1px solid rgba(85,230,255,.20); border-radius: 12px; padding: 2px 8px; }
-#workspaces button { color: #8293ad; padding: 0 9px; margin: 3px 2px; border-radius: 8px; }
-#workspaces button.active { color: #080d18; background: #55e6ff; }
-#workspaces button:hover { background: rgba(167,139,250,.25); }
-#window { color: #a9bad2; padding: 0 10px; }
-#clock { color: #55e6ff; padding: 0 10px; font-weight: bold; }
-#cpu, #memory, #network, #pulseaudio, #backlight, #battery, #tray { color: #d7e5f8; padding: 0 8px; }
-#battery.warning { color: #fbbf24; } #battery.critical { color: #fb7185; }
-tooltip { background: #111a2b; border: 1px solid #55e6ff; border-radius: 8px; }
+@define-color nexus-accent #55e6ff;
+
+* {
+  font-family: "JetBrains Mono", "FontAwesome", "Noto Sans", sans-serif;
+  font-size: 11px;
+  min-height: 0;
+  border: none;
+}
+
+window#waybar {
+  background: transparent;
+  color: #e6f1ff;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+  background: rgba(10, 17, 31, 0.91);
+  border: 1px solid alpha(@nexus-accent, 0.24);
+  border-radius: 13px;
+  padding: 2px 9px;
+}
+
+#custom-brand {
+  color: @nexus-accent;
+  font-weight: bold;
+  letter-spacing: 1px;
+  padding: 0 10px;
+}
+
+#workspaces button {
+  color: #8192ad;
+  padding: 0 8px;
+  margin: 3px 2px;
+  border-radius: 8px;
+}
+
+#workspaces button.active {
+  color: #07111e;
+  background: @nexus-accent;
+}
+
+#workspaces button:hover {
+  background: alpha(@nexus-accent, 0.18);
+  color: #ffffff;
+}
+
+#window {
+  color: #b5c5da;
+  padding: 0 10px;
+}
+
+#clock {
+  color: @nexus-accent;
+  font-weight: bold;
+  padding: 0 12px;
+}
+
+#cpu, #memory, #network, #pulseaudio, #tray {
+  color: #d7e5f8;
+  padding: 0 8px;
+}
+
+tooltip {
+  background: #111a2b;
+  border: 1px solid @nexus-accent;
+  border-radius: 9px;
+  color: #e6f1ff;
+}
