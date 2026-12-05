@@ -1,7 +1,48 @@
-* { font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif; font-size: 19px; border: none; min-height: 0; }
-window#waybar { background: transparent; color: #e6f1ff; }
-.modules-center { background: rgba(13,21,37,.94); border: 1px solid rgba(85,230,255,.35); border-radius: 16px; padding: 5px 12px; }
-#custom-launcher, #custom-terminal, #custom-files, #custom-browser, #custom-control { padding: 0 9px; color: #d7e5f8; }
-#custom-launcher { color: #55e6ff; }
-#custom-launcher:hover, #custom-terminal:hover, #custom-files:hover, #custom-browser:hover, #custom-control:hover { color: #a78bfa; }
-tooltip { background: #111a2b; border: 1px solid #55e6ff; border-radius: 8px; }
+@define-color nexus-accent #55e6ff;
+
+* {
+  font-family: "FontAwesome", "JetBrains Mono", "Noto Sans", sans-serif;
+  font-size: 19px;
+  border: none;
+  min-height: 0;
+}
+
+window#waybar {
+  background: transparent;
+  color: #e6f1ff;
+}
+
+.modules-center {
+  background: rgba(10, 17, 31, 0.91);
+  border: 1px solid alpha(@nexus-accent, 0.38);
+  border-radius: 18px;
+  padding: 5px 15px;
+}
+
+#custom-launcher,
+#custom-terminal,
+#custom-files,
+#custom-browser,
+#custom-wallpaper,
+#custom-control {
+  color: #d7e5f8;
+  padding: 0 11px;
+}
+
+#custom-launcher { color: @nexus-accent; }
+
+#custom-launcher:hover,
+#custom-terminal:hover,
+#custom-files:hover,
+#custom-browser:hover,
+#custom-wallpaper:hover,
+#custom-control:hover {
+  color: @nexus-accent;
+}
+
+tooltip {
+  background: #111a2b;
+  border: 1px solid @nexus-accent;
+  border-radius: 9px;
+  color: #e6f1ff;
+}
